@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velocity DL – HD Video Downloader</title>
+    
+    <meta name="description" content="Download Instagram Reels, YouTube Shorts, and FB videos in HD for free with Velocity DL.">
+    <meta name="keywords" content="reels download, shorts downloader, hd video saver, velocity dl">
+    
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-database-compat.js"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --gold: #cfae70; --bg: #0b0f14; --card-bg: #161b22; }
+        body { font-family: sans-serif; background: var(--bg); color: #fff; display: flex; flex-direction: column; align-items: center; padding: 10px; margin: 0; }
+        
+        /* Colourful & Glowing Logo Styling */
+        .logo-box { margin-top: 25px; text-align: center; }
+        .logo-box img { 
+            width: 85px; 
+            height: 85px; 
+            border-radius: 50%; 
+            border: 3px solid var(--gold); 
+            box-shadow: 0 0 20px rgba(207, 174, 112, 0.6); /* Glow Effect */
+            background: #fff; /* White background taaki colourful logo chamke */
+            padding: 5px;
+        }
+
+        /* Ad Boxes - Fixed Size */
+        .ad-box { width: 320px; height: 50px; margin: 15px 0; background: #1a1f26; display: flex; align-items: center; justify-content: center; border: 1px solid #30363d; border-radius: 4px; overflow: hidden; }
+
+        .app-container { width: 95%; max-width: 400px; background: var(--card-bg); border: 1px solid #30363d; border-radius: 12px; padding: 25px 20px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+        .brand-icons { margin-bottom: 15px; display: flex; justify-content: center; gap: 20px; font-size: 24px; color: var(--gold); }
+        h1 { font-size: 28px; margin: 0; font-weight: 900; }
+        h1 span { color: var(--gold); }
+        
+        .input-group { background: #0b0f14; border: 1px solid #30363d; border-radius: 6px; padding: 5px; display: flex; margin: 20px 0; }
+        input { flex: 1; background: transparent; border: none; padding: 12px; color: #fff; outline: none; width: 100%; }
+        .btn-go { background: var(--gold); border: none; padding: 0 25px; border-radius: 4px; font-weight: bold; cursor: pointer; color: #000; }
+
+        .how-to { text-align: left; background: rgba(255,255,255,0.03); padding: 15px; border-radius: 8px; border-left: 3px solid var(--gold); margin-top: 10px; }
+        .how-to h3 { font-size: 15px; color: var(--gold); margin: 0 0 10px 0; }
+        .how-to p { font-size: 12px; color: #ccc; margin: 5px 0; }
+
+        #results { margin-top: 20px; }
+        .dl-card { background: #0b0f14; border: 1px solid #30363d; border-radius: 8px; padding: 12px; margin-top: 10px; display: flex; justify-content: space-between; align-items: center; }
+        .btn-download { border: 1px solid var(--gold); color: var(--gold); text-decoration: none; padding: 6px 15px; border-radius: 4px; font-size: 13px; font-weight: bold; }
+        
+        /* WhatsApp Share Button */
+        .share-wa { margin-top: 18px; display: inline-block; background: #25D366; color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 14px; box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3); }
+    </style>
+</head>
+<body>
+
+    <div class="logo-box">
+        <img src="https://cdn-icons-png.flaticon.com/512/1055/1055666.png" alt="Velocity DL Logo">
+    </div>
+
+    <div class="ad-box">
+        <script type="text/javascript">atOptions = {'key':'7a7a2777eb9d087c5f96aeeff11df999','format':'iframe','height':50,'width':320,'params':{}};</script>
+        <script type="text/javascript" src="https://www.highperformanceformat.com/7a7a2777eb9d087c5f96aeeff11df999/invoke.js"></script>
+    </div>
+
+    <div class="app-container">
+        <div class="brand-icons">
+            <i class="fab fa-youtube"></i> <i class="fab fa-instagram"></i> <i class="fab fa-facebook"></i> <i class="fab fa-twitter"></i>
+        </div>
+        <h1>Velocity <span>DL</span></h1>
+        <p style="color:#889; font-size:13px; margin-bottom:10px;">Fast HD Video Downloader</p>
+        
+        <div class="input-group">
+            <input type="text" id="videoUrl" placeholder="Paste link here...">
+            <button class="btn-go" onclick="startProcess()">GO</button>
+        </div>
+
+        <div class="ad-box" style="margin: 10px auto;">
+            <script type="text/javascript">atOptions = {'key':'7a7a2777eb9d087c5f96aeeff11df999','format':'iframe','height':50,'width':320,'params':{}};</script>
+            <script type="text/javascript" src="https://www.highperformanceformat.com/7a7a2777eb9d087c5f96aeeff11df999/invoke.js"></script>
+        </div>
+
+        <div class="how-to">
+            <h3>Kaise Use Karein?</h3>
+            <p>1. Video link copy karke box mein dalein.</p>
+            <p>2. <b>"GO"</b> button dabayein.</p>
+            <p>3. Niche aaye <b>Download</b> par click karein.</p>
+        </div>
+
+        <div id="loading" style="display:none; color:var(--gold); margin:15px; font-weight:bold;">🔍 Video Dhund Rahe Hain...</div>
+        <div id="results"></div>
+        
+        <hr style="border: 0; border-top: 1px solid #30363d; margin: 20px 0;">
+        <a href="whatsapp://send?text=Bhai, ye mast downloader hai! HD mein videos save ho rahe hain: https://velocity-dl.netlify.app" class="share-wa"><i class="fab fa-whatsapp"></i> Share on WhatsApp</a>
+    </div>
+
+    <div class="ad-box">
+        <script type="text/javascript">atOptions = {'key':'7a7a2777eb9d087c5f96aeeff11df999','format':'iframe','height':50,'width':320,'params':{}};</script>
+        <script type="text/javascript" src="https://www.highperformanceformat.com/7a7a2777eb9d087c5f96aeeff11df999/invoke.js"></script>
+    </div>
+
+<script>
+    const firebaseConfig = {
+        apiKey: "AIzaSyCr65KNzhCG3weZULHovWk7PjaBbthlPAw",
+        authDomain: "velocity-dl.firebaseapp.com",
+        databaseURL: "https://velocity-dl-default-rtdb.firebaseio.com",
+        projectId: "velocity-dl",
+        appId: "1:783017073730:web:5ee5f0c6985a149dd021db"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    async function startProcess() {
+        const urlInput = document.getElementById('videoUrl').value.trim();
+        const resBox = document.getElementById('results');
+        const loader = document.getElementById('loading');
+        if(!urlInput) return;
+        loader.style.display = "block";
+        resBox.innerHTML = "";
+
+        try {
+            const snap = await db.ref('system_config/api_keys').once('value');
+            const keysObj = snap.val(); 
+            if(!keysObj) return;
+
+            const keys = Object.values(keysObj);
+            let found = false;
+
+            for(let key of keys) {
+                if(!key || key === "YAHAN_KEY_DALEIN") continue;
+                try {
+                    const res = await fetch(`https://download-all-in-one-elite.p.rapidapi.com/v1/social/autolink?url=${encodeURIComponent(urlInput)}`, {
+                        headers: { "x-rapidapi-key": key, "x-rapidapi-host": "download-all-in-one-elite.p.rapidapi.com" }
+                    });
+                    const data = await res.json();
+                    if(data.medias && data.medias.length > 0) {
+                        data.medias.forEach(m => {
+                            resBox.innerHTML += `<div class="dl-card"><span><b>${m.quality || 'HD'}</b></span><a href="${m.url}" target="_blank" class="btn-download">DOWNLOAD</a></div>`;
+                        });
+                        found = true; break;
+                    }
+                } catch(e) { continue; }
+            }
+            if(!found) alert("Video nahi mili!");
+        } catch(e) { alert("Error!"); }
+        finally { loader.style.display = "none"; }
+    }
+</script>
+</body>
+</html>
